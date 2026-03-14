@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="F1Tips.API/F1Tips.API.csproj" />
+  <Project Path="F1Tips.Web/F1Tips.Web.csproj" />
+  <Project Path="F1Tips.Shared/F1Tips.Shared.csproj" />
+</Solution>
