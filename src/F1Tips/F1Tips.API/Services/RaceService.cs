@@ -38,13 +38,14 @@ public class RaceService : IRaceService
 
     public async Task UpdateRace(int raceId, Race race)
     {
-        Race oldRace = GetRaceById(raceId);
+        Race existingRace = GetRaceById(raceId);
 
-        oldRace.Name = race.Name;
-        oldRace.Location = race.Location;
-        oldRace.RaceDate = race.RaceDate;
-        oldRace.Season = race.Season;
-        oldRace.Round = race.Round;
+        if (existingRace == null)
+        {
+            throw new Exception($"Race mit ID {raceId} wurde nicht gefunden.");
+        }
+
+        _db.Entry(existingRace).CurrentValues.SetValues(race);
 
         await _db.SaveChangesAsync();
     }

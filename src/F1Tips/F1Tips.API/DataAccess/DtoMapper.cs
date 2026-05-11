@@ -59,8 +59,7 @@ public static class DtoMapper
         {
             Id = user.Id,
             Username = user.Username,
-            Password = user.Password,
-            Email = user.Email
+            Password = user.Password
         };
     }
 
@@ -113,8 +112,7 @@ public static class DtoMapper
         return new User
         {
             Id = user.Id,
-            Username = user.Username,
-            Email = user.Email
+            Username = user.Username
         };
     }
 }

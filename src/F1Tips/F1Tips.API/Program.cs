@@ -16,7 +16,16 @@ public class Program
     {
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-            
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("AllowSpecificOrigin", policy =>
+            {
+                policy.WithOrigins("https://localhost:7008") // URL Blazor Client
+                      .AllowAnyMethod()                    // Allows all HTTP-Methods
+                      .AllowAnyHeader();                   // Allows all custom Headers
+            });
+        });
+
         // Add services to the container.
 
         builder.Services.AddControllers();

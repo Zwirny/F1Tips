@@ -9,5 +9,5 @@ public interface ITipService
     Task<IEnumerable<Tip>> GetTips();
     Task CreateTip(Tip tip);
     Task DeleteTip(int tipId);
-    Task UpdateTip(int tipId, TipDto tipDto);
+    Task UpdateTip(int tipId, Tip tip);
 }

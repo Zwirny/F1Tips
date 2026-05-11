@@ -9,5 +9,5 @@ public interface IRaceResultService
     Task<IEnumerable<RaceResult>> GetRaceResults();
     Task CreateRaceResult(RaceResult raceResult);
     Task DeleteRaceResult(int raceId);
-    Task UpdateRaceResult(int raceResultId, RaceResultDto raceResultDto);
+    Task UpdateRaceResult(int raceResultId, RaceResult raceResult);
 }

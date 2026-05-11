@@ -1,39 +1,38 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">F1Tips.Web</a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </div>
-</div>
+﻿@inject NavigationManager Nav
+@inject IJSRuntime JSRuntime
 
-<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-    </nav>
-</div>
 
-@code {
-    private bool collapseNavMenu = true;
+<nav class="navbar navbar-expand-lg navbar-light border-bottom">
+	<!-- Container fluid = fills out whole width of the screen -->
+	<div class="container-fluid">
+		<a href="#">
+			<img src="Assets/F1TipsLogo.png" class="d-inline-block align-top w-25 m-3" alt="F1Tips Logo">
+		</a>
+		<!--Der Button ist nur sichtbar, wenn der Bildschirm genug klein ist-->
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse justify-content-end" id="navbarNavAltMarkup">
+			<div class="nav">
 
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+				<AuthorizeView>
+					<Authorized>
+						<button class="btn btn-dark ms-3" @onclick="HandleLogout">Log out</button>
+					</Authorized>
+				</AuthorizeView>
 
-    private void ToggleNavMenu()
-    {
-        collapseNavMenu = !collapseNavMenu;
-    }
+			</div>
+		</div>
+	</div>
+</nav>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+@code{
+	private async Task HandleLogout()
+	{
+		await JSRuntime.InvokeVoidAsync("localStorage.removeItem", "jwtToken");
+		Nav.NavigateTo("/");
+	}
 }

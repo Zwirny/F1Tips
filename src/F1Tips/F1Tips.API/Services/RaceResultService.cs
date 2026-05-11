@@ -35,23 +35,16 @@ public class RaceResultService : IRaceResultService
         await _db.SaveChangesAsync();
     }
 
-    public async Task UpdateRaceResult(int raceResultId, RaceResultDto raceResultDto)
+    public async Task UpdateRaceResult(int raceResultId, RaceResult raceResult)
     {
-        RaceResult result = GetRaceResultById(raceResultId);
+        RaceResult existingRaceResult = GetRaceResultById(raceResultId);
 
-        result.RaceId = raceResultDto.RaceId;
-        result.RaceWinner = raceResultDto.RaceWinner;
-        result.PodiumSecond = raceResultDto.PodiumSecond;
-        result.PodiumThird = raceResultDto.PodiumThird;
-        result.PolePosition = raceResultDto.PolePosition;
-        result.FastestLap = raceResultDto.FastestLap;
-        result.DnfDrivers = raceResultDto.DnfDrivers;
-        result.ClassifiedDrivers = raceResultDto.ClassifiedDrivers;
-        result.SafetyCars = raceResultDto.SafetyCars;
-        result.SafetyCausedBy = raceResultDto.SafetyCausedBy;
-        result.FastestPitstopTeam = raceResultDto.FastestPitstopTeam;
-        result.WorldChampion = raceResultDto.WorldChampion;
-        result.ConstructorChampion = raceResultDto.ConstructorChampion;
+        if (existingRaceResult == null)
+        {
+            throw new Exception($"RaceResult mit ID {raceResultId} wurde nicht gefunden.");
+        }
+
+        _db.Entry(existingRaceResult).CurrentValues.SetValues(raceResult);
 
         await _db.SaveChangesAsync();
     }

@@ -36,18 +36,16 @@ public class TipService : ITipService
         await _db.SaveChangesAsync();
     }
 
-    public async Task UpdateTip(int tipId, TipDto tipDto)
+    public async Task UpdateTip(int tipId, Tip tip)
     {
-        Tip tip = GetTipById(tipId);
+        Tip existingTip = GetTipById(tipId);
 
-        tip.UserId = tipDto.UserId;
-        tip.RaceId = tipDto.RaceId;
-        tip.RaceWinner = tipDto.RaceWinner;
-        tip.PolePosition = tipDto.PolePosition;
-        tip.FastestLap = tipDto.FastestLap;
-        tip.DnfDriver = tipDto.DnfDriver;
-        tip.SafetyCars = tipDto.SafetyCars;
-        tip.SubmittedAt = tipDto.SubmittedAt;
+        if (existingTip == null)
+        {
+            throw new Exception($"Tip mit ID {tipId} wurde nicht gefunden.");
+        }
+
+        _db.Entry(existingTip).CurrentValues.SetValues(tip);
 
         await _db.SaveChangesAsync();
     }

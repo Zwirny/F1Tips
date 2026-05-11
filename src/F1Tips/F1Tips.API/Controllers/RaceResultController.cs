@@ -26,7 +26,7 @@ public class RaceResultController : ControllerBase
         return Ok(_raceResultService.GetRaceResultById(id));
     }
 
-    [HttpGet("{id}")]
+    [HttpGet]
     [Authorize(Roles = $"{Policies.User},{Policies.Admin}")]
     public async Task<ActionResult<RaceResultDto>> GetRaceResults(int id)
     {
